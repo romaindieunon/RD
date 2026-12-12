@@ -167,7 +167,10 @@ function lbCalculateFitScale() {
     if (!procLightboxImg || !procLightboxImg.naturalWidth) return 1;
     const fitW = (window.innerWidth * 0.95) / procLightboxImg.naturalWidth;
     const fitH = (window.innerHeight * 0.95) / procLightboxImg.naturalHeight;
-    return Math.min(fitW, fitH, 1);  // jamais d'agrandissement initial au-dessus de 1×
+    // Toujours faire tenir l'image entière dans le viewport (fit sur les deux dimensions),
+    // afin que l'utilisateur voie l'image complète à l'ouverture. Ensuite il peut
+    // zoomer à la molette ou en double-cliquant.
+    return Math.min(fitW, fitH, 1);
 }
 
 function lbApplyTransform() {
@@ -218,10 +221,22 @@ function lbZoomBy(factor, cx, cy) {
 }
 
 function lbInitialiseImage() {
+    if (!procLightboxImg || !procLightboxImg.naturalWidth) return;
+
+    // Échelle de départ (peut être width-fit pour les images portrait)
     lbFitScale = lbCalculateFitScale();
-    lbMinScale = lbFitScale;
-    // Borne haute : on permet au minimum 100 % (pixels natifs), ou jusqu'à 10× le fit pour les petites images
+
+    // Échelle minimum : doit permettre de voir TOUTE l'image à l'écran,
+    // donc on calcule un "fit complet sur les deux dimensions" et on autorise
+    // de descendre encore en dessous pour pouvoir dézoomer davantage.
+    const fullFitW = (window.innerWidth * 0.98) / procLightboxImg.naturalWidth;
+    const fullFitH = (window.innerHeight * 0.98) / procLightboxImg.naturalHeight;
+    const fullFit = Math.min(fullFitW, fullFitH, 1);
+    lbMinScale = Math.min(fullFit * 0.3, lbFitScale); // jusqu'à 30 % du fit total
+
+    // Borne haute : 100 % natif minimum, ou 10× l'échelle de départ
     lbMaxScale = Math.max(1, lbFitScale * 10);
+
     lbResetZoom();
 }
 
@@ -247,7 +262,11 @@ function closeProcLightbox() {
     lbResetZoom();
 }
 
-document.querySelectorAll('.proc-screen img').forEach(img => {
+// On élargit aux autres conventions d'images utilisées dans le portfolio :
+// - .proc-screen img : projet1, projet2, procedure-zabbix
+// - img.proc-img      : procedure-truenas, procedure-eval-reseau (image solo)
+// - .proc-img-row img : procedure-eval-reseau (grilles d'images)
+document.querySelectorAll('.proc-screen img, img.proc-img, .proc-img-row img').forEach(img => {
     img.addEventListener('click', () => openProcLightbox(img.src, img.alt));
 });
 

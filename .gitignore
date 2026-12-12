@@ -10,3 +10,9 @@ Thumbs.db
 # Temp
 *.tmp
 *.log
+
+# Windows
+desktop.ini
+*.bat
+.writetest
+RD/

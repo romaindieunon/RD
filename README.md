@@ -1,18 +1,15 @@
-# Portfolio / CV — Romain Dieunon
+# Portfolio — Romain Dieunon
 
-Site personnel présentant mon profil d'étudiant en BTS SIO option SISR à la recherche d'opportunités professionnelles dans l'administration des systèmes et réseaux.
+Site personnel : technicien systèmes et réseaux, titulaire d'un BTS SIO option SISR, à la recherche d'une alternance en cybersécurité pour la rentrée 2027.
+
+En ligne : https://romaindieunon.github.io/RD/
 
 ## Contenu
 
-- **Profil** — Parcours, formation, expériences en alternance chez Circet
-- **Projets** — Réalisations techniques (Active Directory, PFsense, infrastructures réseau)
-- **Procédures détaillées** — Documentation pas-à-pas des projets AD et PFsense
-- **Contact** — Coordonnées professionnelles
+- **Profil** — formations, expériences (dont 2 ans d'alternance chez Circet), compétences, certifications (SecNumacadémie de l'ANSSI)
+- **Projets** — projet BTS SIO (Active Directory, DNS, DHCP ; pare-feu pfSense en haute disponibilité) et procédures techniques (évaluation réseau, TrueNAS, GLPI, supervision Zabbix)
+- **Contact**
 
 ## Stack technique
 
-HTML5, CSS3, JavaScript vanilla — site statique hébergé via GitHub Pages.
-
-## Auteur
-
-**Romain Dieunon** — Étudiant BTS SIO SISR
+HTML5, CSS3, JavaScript vanilla — site statique hébergé sur GitHub Pages.
